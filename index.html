@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Controlled Robot Interface</title>
+    <!-- Modern fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Dynamic Background Elements -->
+    <div class="background-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <span class="brand-subtitle">ROBOTICS LAB // 2024</span>
+                    <h2 class="brand-title">AI-Driven<br>Mobile Robot</h2>
+                </div>
+                <div class="robot-graphic">
+                    <div class="robot-body">
+                        <div class="robot-eye"></div>
+                    </div>
+                    <span class="robot-label">ROBOTICS</span>
+                </div>
+            </div>
+
+            <div class="sidebar-nav-section">
+                <span class="nav-label">// NAVIGATION</span>
+                <nav id="main-nav">
+                    <a href="#" class="nav-item active" data-target="home">
+                        <i class="fa-solid fa-home icon"></i>
+                        <span class="nav-text">Home</span>
+                        <span class="nav-num">00</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="introduction">
+                        <i class="fa-solid fa-book-open icon"></i>
+                        <span class="nav-text">Introduction</span>
+                        <span class="nav-num">01</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="novelty">
+                        <i class="fa-solid fa-lightbulb icon"></i>
+                        <span class="nav-text">Novelty</span>
+                        <span class="nav-num">02</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="objective">
+                        <i class="fa-solid fa-bullseye icon"></i>
+                        <span class="nav-text">Project Objective</span>
+                        <span class="nav-num">03</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="hardware">
+                        <i class="fa-solid fa-microchip icon"></i>
+                        <span class="nav-text">Hardware Components</span>
+                        <span class="nav-num">04</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="locomotion">
+                        <i class="fa-solid fa-car icon"></i>
+                        <span class="nav-text">Locomotion & Drive</span>
+                        <span class="nav-num">05</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="kinematics">
+                        <i class="fa-solid fa-square-root-variable icon"></i>
+                        <span class="nav-text">Kinematics</span>
+                        <span class="nav-num">06</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="computation">
+                        <i class="fa-solid fa-laptop-code icon"></i>
+                        <span class="nav-text">Computational Methodology</span>
+                        <span class="nav-num">07</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="methodology_hw">
+                        <i class="fa-solid fa-tools icon"></i>
+                        <span class="nav-text">Methodology (HW)</span>
+                        <span class="nav-num">08</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="simulation">
+                        <i class="fa-solid fa-robot icon"></i>
+                        <span class="nav-text">Simulation</span>
+                        <span class="nav-num">09</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="references">
+                        <i class="fa-solid fa-book icon"></i>
+                        <span class="nav-text">References</span>
+                        <span class="nav-num">10</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="contributors">
+                        <i class="fa-solid fa-users icon"></i>
+                        <span class="nav-text">Contributors</span>
+                        <span class="nav-num">11</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+
+            <!-- HOME VIEW -->
+            <div id="home" class="view-section active">
+                <div class="hero-container pt-5">
+                    <div class="hero-pill">
+                        <i class="fa-solid fa-microchip"></i> AMRITA SCHOOL OF ENGINEERING &middot; AIE 2024
+                    </div>
+
+                    <h1 class="hero-title">SPEECH-BASED<br><span class="text-cyan">NAVIGATION ROBOT</span></h1>
+
+                    <div class="tech-tags mt-2">
+                        <span class="tech-tag proxy-border">Object Detection</span>
+                        <span class="tech-tag">Arduino Uno</span>
+                        <span class="tech-tag proxy-border">L298N Motor Driver</span>
+                        <span class="tech-tag">HC-05 Bluetooth</span>
+                        <span class="tech-tag proxy-border">Differential Drive</span>
+                    </div>
+
+                    <div class="mb-2 text-center" style="margin-top: 20px; margin-bottom: 20px;">
+                        <video controls
+                            style="max-width: 80%; border-radius: 10px; border: 1px solid var(--border-color); box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);">
+                            <source src="{{ url_for('static', filename='project_working_video.mp4') }}"
+                                type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+
+                    <div class="mb-2 text-center"
+                        style="display: flex; gap: 20px; justify-content: center; margin-bottom: 30px;">
+                        <img src="{{ url_for('static', filename='robot_image_1.jpeg') }}" alt="Robot Image 1"
+                            style="max-width: 40%; border-radius: 10px; border: 1px solid var(--border-color); box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);">
+                        <img src="{{ url_for('static', filename='robot_image_2.jpeg') }}" alt="Robot Image 2"
+                            style="max-width: 40%; border-radius: 10px; border: 1px solid var(--border-color); box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);">
+                    </div>
+
+                    <div class="hero-actions mt-2 mb-2">
+                        <button class="btn cyan-glow-btn jump-to-intro"
+                            onclick="document.querySelector('.nav-item[data-target=introduction]').click()">EXPLORE
+                            PROJECT &rarr;</button>
+                        <button class="btn outline-btn jump-to-sim" id="launch-hero-sim"
+                            onclick="document.querySelector('.nav-item[data-target=simulation]').click()"><i
+                                class="fa-solid fa-play"></i> LAUNCH SIMULATION</button>
+                        <a href="https://github.com/Sukanthan06/SPEECH-BASED-NAVIGATION-ROBOT" target="_blank"
+                            class="btn outline-btn"
+                            style="margin-left: 10px; border-color: var(--text-cyan); color: var(--text-cyan); text-decoration: none;">
+                            <i class="fa-brands fa-github"></i> GITHUB REPOSITORY
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTRODUCTION VIEW -->
+            <div id="introduction" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 01 - INTRODUCTION</span>
+                    <h1 class="section-title">INTRODUCTION</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="content-block">
+                    <!-- Added a stylized presentation card for the intro -->
+                    <div class="feature-card"
+                        style="padding: 3rem; background: linear-gradient(135deg, rgba(13, 18, 28, 0.8), rgba(0, 229, 255, 0.05)); border-left: 5px solid var(--accent-primary);">
+                        <p class="hero-subtitle mb-2"
+                            style="text-align: justify; font-size: 1.15rem; color: #fff; line-height: 1.8;">
+                            In today’s fast-paced tech ecosystem, robotics is no longer a futuristic concept — it’s an
+                            operational necessity. From smart automation to human–machine interaction, robots are
+                            expected to be autonomous, responsive, and intelligent.
+                        </p>
+
+                        <p class="hero-subtitle mb-2"
+                            style="text-align: justify; font-size: 1.15rem; color: var(--text-muted); line-height: 1.8;">
+                            This project, <strong>Arduino object detection + voice control robot</strong>, is a hands-on
+                            initiative to bridge that gap by combining:
+                        </p>
+
+                        <div class="grid-2 mt-2 mb-2" style="gap: 15px;">
+                            <div class="list-card"
+                                style="align-items: center; border-color: var(--accent-primary); background: rgba(0, 229, 255, 0.1);">
+                                <div class="lc-icon" style="background: transparent;"><i
+                                        class="fa-solid fa-eye text-cyan"></i></div>
+                                <h4 style="color: #fff; font-size: 1rem; margin-bottom: 0;">Autonomous
+                                    decision-making<br><span
+                                        style="font-size: 0.85rem; color: var(--text-cyan); font-weight: normal;">(object
+                                        detection)</span></h4>
+                            </div>
+                            <div class="list-card"
+                                style="align-items: center; border-color: var(--accent-primary); background: rgba(0, 229, 255, 0.1);">
+                                <div class="lc-icon" style="background: transparent;"><i
+                                        class="fa-solid fa-microphone-lines text-cyan"></i></div>
+                                <h4 style="color: #fff; font-size: 1rem; margin-bottom: 0;">Natural human
+                                    interaction<br><span
+                                        style="font-size: 0.85rem; color: var(--text-cyan); font-weight: normal;">(voice
+                                        control)</span></h4>
+                            </div>
+                        </div>
+
+                        <p class="hero-subtitle mt-2"
+                            style="text-align: justify; font-size: 1.15rem; color: var(--text-muted); margin-bottom: 0; line-height: 1.8;">
+                            By leveraging simple embedded hardware and efficient control logic, we demonstrate how
+                            low-cost systems can still deliver high-impact functionality.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOVELTY VIEW -->
+            <div id="novelty" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 02 - NOVELTY</span>
+                    <h1 class="section-title">NOVELTY</h1>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="content-block">
+                    <div class="grid-2">
+                        <div class="feature-card" style="align-items: flex-start;">
+                            <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div>
+                                <h4>1. Integration of speech recognition with intelligent navigation</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.9rem">Unlike traditional
+                                    voice-controlled robots that only execute predefined commands, the proposed system
+                                    integrates speech recognition with intelligent navigation and decision-making. The
+                                    robot interprets natural voice commands and translates them into movement
+                                    instructions such as forward motion, turning, stopping, and speed adjustment.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="align-items: flex-start;">
+                            <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
+                            <div>
+                                <h4>2. Machine learning–based command interpretation</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.9rem">Most existing voice robots
+                                    rely on simple pattern matching or keyword recognition. In contrast, this project
+                                    incorporates machine learning models for command classification, enabling the robot
+                                    to understand variations in spoken instructions and improve command recognition
+                                    accuracy.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="align-items: flex-start;">
+                            <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                            <div>
+                                <h4>3. Voice-controlled speed adaptation</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.9rem">A unique feature of this
+                                    system is speech-based speed regulation. Users can give commands like “move slowly”,
+                                    “go faster”, or “reduce speed.” The robot dynamically adjusts the motor PWM speed
+                                    according to the spoken instruction, providing flexible and safe navigation.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="align-items: flex-start;">
+                            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h4>4. Intelligent object detection with voice navigation</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.9rem">The robot combines
+                                    ultrasonic sensor–based object detection with voice navigation. If an object is
+                                    detected, the robot automatically slows down, stops, or changes direction, ensuring
+                                    safe movement within the environment. This creates a semi-autonomous navigation
+                                    system instead of simple manual control.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="align-items: flex-start;">
+                            <div class="feature-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <div>
+                                <h4>5. Real-time embedded processing using Arduino Uno</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.9rem">The entire system runs on
+                                    Arduino Uno, which controls motor drivers, ultrasonic sensors, and Bluetooth
+                                    communication. This embedded platform enables real-time processing of navigation
+                                    commands while maintaining a low-cost and efficient robotic system.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="align-items: flex-start;">
+                            <div class="feature-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                            <div>
+                                <h4>6. Hands-free assistive navigation system</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.9rem">The proposed robot is
+                                    designed to support hands-free operation, making it useful for applications such as
+                                    assistive navigation, smart indoor service robots, and voice-guided mobility
+                                    platforms.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT OBJECTIVE VIEW -->
+            <div id="objective" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 03 - PROJECT OBJECTIVE</span>
+                    <h1 class="section-title">PROJECT OBJECTIVE</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="content-block">
+                    <div class="grid-2">
+                        <div class="feature-card" style="align-items: flex-start; flex-direction: column;">
+                            <h4 style="margin-bottom: 5px; color: var(--text-cyan);">01 Speech-based robot control</h4>
+                            <p class="text-sm text-muted text-justify mt-1">Develop a robot that can receive and
+                                understand voice commands using speech recognition techniques and convert them into
+                                movement actions such as forward, backward, left, right, and stop.</p>
+                        </div>
+                        <div class="feature-card" style="align-items: flex-start; flex-direction: column;">
+                            <h4 style="margin-bottom: 5px; color: var(--text-cyan);">02 Autonomous navigation with
+                                object detection</h4>
+                            <p class="text-sm text-muted text-justify mt-1">To enable the robot to detect obstacles
+                                using ultrasonic sensors and automatically detect objects, ensuring safe and smooth
+                                navigation even when voice commands are active.</p>
+                        </div>
+                        <div class="feature-card" style="align-items: flex-start; flex-direction: column;">
+                            <h4 style="margin-bottom: 5px; color: var(--text-cyan);">03 Voice-controlled speed
+                                adjustment</h4>
+                            <p class="text-sm text-muted text-justify mt-1">To implement dynamic speed control through
+                                speech commands, allowing the user to change the robot's speed (slow, normal, fast) for
+                                better safety and convenience.</p>
+                        </div>
+                        <div class="feature-card" style="align-items: flex-start; flex-direction: column;">
+                            <h4 style="margin-bottom: 5px; color: var(--text-cyan);">04 Integration and system
+                                validation</h4>
+                            <p class="text-sm text-muted text-justify mt-1">To integrate speech processing, motor
+                                control, and sensor data into a single system and test the robot behavior using
+                                simulation and real-time execution before full hardware deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HARDWARE COMPONENTS VIEW -->
+            <div id="hardware" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 04 - HARDWARE COMPONENTS</span>
+                    <h1 class="section-title">HARDWARE COMPONENTS</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="content-block">
+                    <!-- Made the hardware components into a grid of visual tech cards -->
+                    <div class="grid-2" style="grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                        <div class="list-card"
+                            style="flex-direction: column; text-align: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                            <i class="fa-solid fa-microchip"
+                                style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                            <h4 style="font-size: 1rem; color: #fff;">Arduino Uno</h4>
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">CONTROL
+                                UNIT</span>
+                        </div>
+
+                        <div class="list-card"
+                            style="flex-direction: column; text-align: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                            <i class="fa-solid fa-satellite-dish"
+                                style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                            <h4 style="font-size: 1rem; color: #fff;">Ultrasonic Sensor</h4>
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">HC-SR04</span>
+                        </div>
+
+                        <div class="list-card"
+                            style="flex-direction: column; text-align: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                            <i class="fa-solid fa-car-battery"
+                                style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                            <h4 style="font-size: 1rem; color: #fff;">Motor Driver</h4>
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">L298N
+                                / L293D</span>
+                        </div>
+
+                        <div class="list-card"
+                            style="flex-direction: column; text-align: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                            <i class="fa-solid fa-gears"
+                                style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                            <h4 style="font-size: 1rem; color: #fff;">DC Motors + Chassis</h4>
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">ACTUATORS</span>
+                        </div>
+
+                        <div class="list-card"
+                            style="flex-direction: column; text-align: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                            <i class="fa-brands fa-bluetooth"
+                                style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                            <h4 style="font-size: 1rem; color: #fff;">Bluetooth Module</h4>
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">HC-05</span>
+                        </div>
+
+                        <div class="list-card"
+                            style="flex-direction: column; text-align: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                            <i class="fa-solid fa-bolt"
+                                style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                            <h4 style="font-size: 1rem; color: #fff;">Power Supply</h4>
+                            <span
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">BATTERY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOCOMOTION VIEW -->
+            <div id="locomotion" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 05 - LOCOMOTION & DRIVE MECHANISM</span>
+                    <h1 class="section-title">LOCOMOTION & DRIVE MECHANISM</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <!-- Styled the locomotion lines into feature action cards forming a workflow list -->
+                <div class="content-block">
+                    <div class="list-cards">
+                        <div class="list-card">
+                            <div class="lc-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div class="lc-content">
+                                <h4>Four-Wheeled Drive</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size: 0.95rem;">The robot uses a
+                                    four-wheeled locomotion system driven by four DC motors, meaning there is one
+                                    dedicated motor powering each wheel independently.</p>
+                            </div>
+                        </div>
+
+                        <div class="list-card">
+                            <div class="lc-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+                            <div class="lc-content">
+                                <h4>Differential Steering</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size: 0.95rem;">It strictly follows a
+                                    differential drive mechanism. This ensures the left-side wheels and right-side
+                                    wheels are electrically controlled completely independent of each other.</p>
+                            </div>
+                        </div>
+
+                        <div class="list-card">
+                            <div class="lc-icon"><i class="fa-solid fa-arrows-up-down"></i></div>
+                            <div class="lc-content">
+                                <h4>Linear Translation</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size: 0.95rem;">Smooth forward and
+                                    backward translation is achieved when all four motors rotate simultaneously at the
+                                    exact same speed and direction.</p>
+                            </div>
+                        </div>
+
+                        <div class="list-card">
+                            <div class="lc-icon"><i class="fa-solid fa-rotate"></i></div>
+                            <div class="lc-content">
+                                <h4>Turning Dynamics</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size: 0.95rem;">Turning and pivoting are
+                                    performed by accurately varying either the speed magnitude or the rotational
+                                    direction of motors on the left and right sides of the chassis.</p>
+                            </div>
+                        </div>
+
+                        <div class="list-card">
+                            <div class="lc-icon"><i class="fa-solid fa-wave-square"></i></div>
+                            <div class="lc-content">
+                                <h4>PWM Subsystem Control</h4>
+                                <p class="text-sm text-muted mt-1" style="font-size: 0.95rem;">Motor speed interpolation
+                                    and exact angular directions are generated by the Arduino using high-frequency Pulse
+                                    Width Modulation (PWM) duty cycling natively routed through a motor driver.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KINEMATICS VIEW -->
+            <div id="kinematics" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 06 - KINEMATICS</span>
+                    <h1 class="section-title">KINEMATICS OF THE MOBILE ROBOT</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="content-block">
+                    <h3 class="subsection-title mt-2">Robot configuration</h3>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <p class="mb-1 text-sm text-muted text-justify">In our project, the mobile robot is a
+                            differential drive robot. Its position and orientation on a 2D plane are represented by the
+                            configuration vector: q = [x, y, &theta;]<sup>T</sup></p>
+                        <p class="mb-1 text-sm text-muted text-justify">Where x and y represent the position of the
+                            robot in the global frame, and &theta; represents its orientation.</p>
+                    </div>
+
+                    <h3 class="subsection-title mt-2">Differential drive kinematics</h3>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <p class="mb-1 text-sm text-muted">Let:</p>
+                        <ul style="list-style-type: disc; margin-left: 20px; color: var(--text-muted); margin-bottom: 10px;"
+                            class="text-sm text-muted">
+                            <li>r be the wheel radius</li>
+                            <li>L be the distance between the wheels</li>
+                            <li>WL, WR be the angular velocities of left and right wheels</li>
+                        </ul>
+                        <p class="mb-1 text-sm text-muted text-justify">The linear and angular velocities of the robot
+                            are:</p>
+                        <img src="{{ url_for('static', filename='Picture1.png') }}" alt="Kinematics Formula 1"
+                            style="max-height: 150px; border-radius: 5px; margin-top: 10px; background-color: rgba(255,255,255,0.05); padding: 10px;">
+
+                        <p class="mb-1 mt-2 text-sm text-muted text-justify">The motion of the robot in the global frame
+                            is given by:</p>
+                        <img src="{{ url_for('static', filename='Picture2.png') }}" alt="Kinematics Formula 2"
+                            style="max-height: 150px; border-radius: 5px; margin-top: 10px; background-color: rgba(255,255,255,0.05); padding: 10px;">
+                    </div>
+
+                    <h3 class="subsection-title mt-2">Transformation matrix</h3>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <p class="mb-1 text-sm text-muted text-justify">Transformation matrix is used to relate the
+                            robot's local coordinate frame to the global (world) coordinate frame. The transformation
+                            matrix is:</p>
+                        <img src="{{ url_for('static', filename='Picture3.png') }}" alt="Kinematics Formula 3"
+                            style="max-height: 150px; border-radius: 5px; margin-top: 10px; background-color: rgba(255,255,255,0.05); padding: 10px;">
+                        <p class="mb-1 mt-2 text-sm text-muted text-justify">Rotation of the robot by angle &theta;</p>
+                        <p class="mb-1 text-sm text-muted text-justify">Translation of the robot by position (x,y)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPUTATIONAL METHODOLOGY VIEW -->
+            <div id="computation" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 07 - COMPUTATIONAL METHODOLOGY</span>
+                    <h1 class="section-title">COMPUTATIONAL METHODOLOGY</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="content-block">
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">01 Voice command input through mobile
+                            device</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The user provides navigation or speed control
+                            commands by speaking into a device. The device captures the spoken input using its built-in
+                            microphone. No audio capture or microphone hardware is used on the robot itself.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">02 Speech recognition</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The captured voice command is converted into
+                            text using Google speech-to-text on the device. The speech recognition process is performed
+                            externally. And the recognized text command is transmitted to the host system via Bluetooth
+                            for further processing.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">03 Text to vector conversion</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The recognized text command is converted into a
+                            fixed-length numerical vector so it can be processed by machine learning models. Character
+                            N-gram hashing is used to map patterns in the text into a compact vector representation.
+                            This lightweight approach avoids complex preprocessing while enabling efficient command
+                            classification.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">04 Command prediction using logistic
+                            regression</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">Since the logistic regression models for
+                            direction and speed have already been trained, the generated text vector is directly used
+                            for prediction during runtime. The vectorized command is passed to the trained models, which
+                            classify the intended movement direction and speed level. These predictions form the final
+                            control instruction that is sent to the robot for execution.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">05 Bluetooth transmission</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">After machine learning–based prediction, the
+                            final command containing the movement direction and speed is encoded into a compact control
+                            format. This encoded command is transmitted wirelessly from the external processing device
+                            to the robot using Bluetooth serial communication. Bluetooth enables reliable, low-latency
+                            data transfer, allowing the robot to receive real-time control instructions for immediate
+                            execution.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">06 Command reception by Arduino</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The Arduino microcontroller receives the encoded
+                            command through the Bluetooth module via serial communication. The incoming data is read and
+                            decoded to extract the predicted direction and speed information. Once decoded, the command
+                            is prepared for motor control execution and further safety checks.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">07 Motor control execution</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">Based on the decoded direction and speed
+                            command, the Arduino generates appropriate control signals for the motor driver. Direction
+                            commands determine the rotation of the motors, while speed commands are implemented by
+                            adjusting pulse width modulation (PWM) values. This enables smooth and controlled movement
+                            of the robot.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">08 Object detection</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">An ultrasonic sensor continuously measures the
+                            distance between the robot and surrounding objects. If an obstacle is detected within a
+                            predefined safety threshold, the Arduino temporarily overrides the movement command to stop
+                            the robot’s direction. This ensures collision-free navigation during operation.</p>
+                    </div>
+
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">09 Continuous system operation</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The entire system operates in a continuous loop,
+                            repeatedly receiving commands, controlling motors, monitoring obstacles, and updating
+                            movement decisions. This allows the robot to respond dynamically to new voice commands while
+                            maintaining safe and reliable navigation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- METHODOLOGY(HW) VIEW -->
+            <div id="methodology_hw" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 08 - METHODOLOGY (HARDWARE IMPLEMENTATION)</span>
+                    <h1 class="section-title">METHODOLOGY (HARDWARE IMPLEMENTATION)</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="content-block">
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">01 Mechanical setup</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The robot chassis is assembled using a
+                            differential drive configuration. DC motors, wheels, are mounted securely to ensure
+                            mechanical stability, proper alignment, and smooth movement during navigation.</p>
+                    </div>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">02 Power and motor driver integration
+                        </h4>
+                        <p class="mb-1 text-sm text-muted text-justify">A suitable power supply is connected to the
+                            motor driver and controller. The motor driver is interfaced with the DC motors to enable
+                            directional control, allowing the robot to move forward, backward, and turn by varying motor
+                            signals.</p>
+                    </div>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">03 Controller integration</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">The Arduino Uno is used as the central control
+                            unit of the system. Basic firmware is uploaded to handle input processing and motor control,
+                            establishing communication between the controller and all connected hardware components.</p>
+                    </div>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">04 Bluetooth communication setup</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">An HC-05 Bluetooth module is interfaced with the
+                            Arduino to enable wireless communication. Voice commands transmitted from a mobile device
+                            are received as text commands, enabling remote control of the robot without onboard audio
+                            processing.</p>
+                    </div>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">05 Sensor integration</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">An ultrasonic sensor (HC-SR04) is interfaced
+                            with the controller to continuously measure the distance to nearby obstacles. Threshold
+                            values are defined to detect obstacles and support collision-free navigation.</p>
+                    </div>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">06 Control logic implementation</h4>
+                        <p class="mb-1 text-sm text-muted text-justify">Voice commands are mapped to discrete motion
+                            states such as forward, backward, left, right, and stop. Object detection logic is given
+                            higher priority, ensuring that the robot automatically reacts to obstacles even when voice
+                            commands are active. Speed control logic is also integrated.</p>
+                    </div>
+                    <div class="feature-card mb-2" style="align-items: flex-start; flex-direction: column;">
+                        <h4 style="margin-bottom: 5px; color: var(--text-cyan);">07 System integration and validation
+                        </h4>
+                        <p class="mb-1 text-sm text-muted text-justify">All hardware modules and control logic are
+                            integrated into a single system. Real-time testing is performed to validate navigation
+                            behavior, safety, responsiveness, and overall system stability.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATION VIEW -->
+            <div id="simulation" class="view-section">
+                <!-- Rest remains the same below -> SIMULATION, REFERENCES, CONTRIBUTORS -->
+                <div class="view-header">
+                    <span class="section-label">// 09 - SIMULATION</span>
+                    <h1 class="section-title">NATIVE PYTHON SIMULATION</h1>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="grid-2 row-gap-2">
+                    <!-- CANVAS CONTAINER -->
+                    <div class="canvas-container">
+                        <canvas id="simCanvas" width="700" height="700"></canvas>
+                    </div>
+
+                    <!-- CONTROLS & LOGS -->
+                    <div class="control-panel flex-col">
+                        <div class="control-card neo-card mb-2">
+                            <div class="card-header"><i class="fa-solid fa-microphone-lines"></i> VOICE COMMAND</div>
+                            <div class="card-body text-center pt-2 pb-2">
+                                <button id="voiceBtn" class="btn cyan-glow-btn pulse-anim"
+                                    style="padding: 15px 30px; font-size: 1.1rem;">
+                                    <i class="fa-solid fa-microphone"></i> START LISTENING
+                                </button>
+                                <p id="voiceStatus" class="mt-1 text-sm text-cyan text-glow">Ready for commands...</p>
+                            </div>
+                        </div>
+
+                        <div class="control-card neo-card mb-2">
+                            <div class="card-header"><i class="fa-solid fa-gamepad"></i> MANUAL OVERRIDE D-PAD</div>
+                            <div class="card-body dpad-container pt-2 pb-2">
+                                <div class="dpad-row">
+                                    <button class="dpad-btn" data-dir="FORWARD"><i
+                                            class="fa-solid fa-arrow-up"></i></button>
+                                </div>
+                                <div class="dpad-row">
+                                    <button class="dpad-btn" data-dir="LEFT"><i
+                                            class="fa-solid fa-arrow-left"></i></button>
+                                    <button class="dpad-btn action-btn text-magenta" data-dir="STOP"><i
+                                            class="fa-solid fa-stop"></i></button>
+                                    <button class="dpad-btn" data-dir="RIGHT"><i
+                                            class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                                <div class="dpad-row">
+                                    <button class="dpad-btn" data-dir="BACKWARD"><i
+                                            class="fa-solid fa-arrow-down"></i></button>
+                                </div>
+                                <div class="speed-controls mt-2 text-center">
+                                    <span class="text-xs text-muted mr-1">SPEED OVERRIDE: </span>
+                                    <button class="btn outline-btn proxy-border text-xs mr-1 speed-btn active"
+                                        data-speed="SLOW">SLOW</button>
+                                    <button class="btn outline-btn proxy-border text-xs mr-1 speed-btn"
+                                        data-speed="NORMAL">NORMAL</button>
+                                    <button class="btn outline-btn proxy-border text-xs speed-btn"
+                                        data-speed="FAST">FAST</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-card neo-card flex-grow">
+                            <div class="card-header"><i class="fa-solid fa-terminal"></i> KINEMATICS LOG</div>
+                            <div class="card-body" style="padding:0">
+                                <div id="logArea" class="log-terminal">
+                                    <!-- Logs injected via JS -->
+                                    <div class="log-entry sys-msg">[sys] Initialization complete.</div>
+                                    <div class="log-entry sys-msg">[sys] Canvas context rendered.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REFERENCES VIEW -->
+            <div id="references" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 10 - REFERENCES</span>
+                    <h1 class="section-title">BIBLIOGRAPHY</h1>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="content-block">
+                    <p class="lead-text">Research papers and documentation linked to this project.</p>
+
+                    <div class="list-cards mt-2">
+                        <a href="https://www.scitepress.org/Papers/2021/104657/104657.pdf?utm" target="_blank"
+                            class="list-card" style="text-decoration:none;">
+                            <div class="lc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="lc-content">
+                                <h4>End-to-end Voice Control of a Robot</h4>
+                                <p>SciTePress - Reference ID: 104657.pdf</p>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.85rem">Explores utilizing
+                                    end-to-end voice modeling for direct continuous robotic locomotion
+                                    tasks.<br>Validates high-accuracy latency reduction over traditional localized
+                                    speech processing.</p>
+                            </div>
+                        </a>
+
+                        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4636587&tag=1" target="_blank"
+                            class="list-card" style="text-decoration:none;">
+                            <div class="lc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="lc-content">
+                                <h4>Robot control based on voice command</h4>
+                                <p>IEEE Xplore - Document ID: 4636587</p>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.85rem">Investigates mapping
+                                    discrete linguistic vectors into reliable serial motor actuation commands.<br>Serves
+                                    as the foundation for our Python-to-Arduino Bluetooth textual translation layer.</p>
+                            </div>
+                        </a>
+
+                        <a href="https://docs.arduino.cc/hardware/uno-rev3" target="_blank" class="list-card"
+                            style="text-decoration:none;">
+                            <div class="lc-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <div class="lc-content">
+                                <h4>Arduino Documentation & Specs</h4>
+                                <p>Official Arduino Data Reference</p>
+                                <p class="text-sm text-muted mt-1" style="font-size:0.85rem">Comprehensive
+                                    microcontroller schematics, pinout references, and PWM signal processing
+                                    data.<br>Essential for configuring the exact duty cycles fed directly into the L298N
+                                    motor driver.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTRIBUTORS VIEW -->
+            <div id="contributors" class="view-section">
+                <div class="view-header">
+                    <span class="section-label">// 11 - CONTRIBUTORS</span>
+                    <h1 class="section-title">TEAM MEMBERS</h1>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="grid-2 mt-2">
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="team-info">
+                            <h4>HARSHITH REDDY</h4>
+                            <p class="text-cyan text-sm mono-text">CB.SC.U4AIE24018</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="team-info">
+                            <h4>D. JIVITES</h4>
+                            <p class="text-cyan text-sm mono-text">CB.SC.U4AIE24020</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="team-info">
+                            <h4>SREE HARSHITH</h4>
+                            <p class="text-cyan text-sm mono-text">CB.SC.U4AIE20453</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="team-info">
+                            <h4>SUKANTHAN</h4>
+                            <p class="text-cyan text-sm mono-text">CB.SC.U4AIE24056</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

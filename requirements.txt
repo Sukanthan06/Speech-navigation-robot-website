@@ -1,0 +1,6 @@
+Flask
+pyserial
+joblib
+numpy
+pygame
+SpeechRecognition
