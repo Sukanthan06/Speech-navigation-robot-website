@@ -123,17 +123,6 @@ def handle_command():
         "robot_status": status
     })
 
-@app.route('/api/launch-simulation', methods=['POST'])
-def launch_simulation():
-    try:
-        import sys
-        import subprocess
-        # Launch the local python pygame simulation script asynchronously in a new console
-        subprocess.Popen([sys.executable, 'voice_command.py'], creationflags=subprocess.CREATE_NEW_CONSOLE)
-        return jsonify({"status": "Pygame simulation launched successfully"})
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
 if __name__ == '__main__':
     # Ensure templates folder exists
     os.makedirs('templates', exist_ok=True)
